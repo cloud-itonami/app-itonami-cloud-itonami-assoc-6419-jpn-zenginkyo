@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-assoc-6419-jpn-zenginkyo
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.assoc6419jpnzenginkyo.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-6419-jpn-zenginkyo")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 3937)
+    (:md/sha256 "b185994892a990ff73c5ecd3109dd8e9937dd8bdfbadd5d44cf73e61c0489248"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/adr/0001-kotoba-source-authority.md")
+    (:md/role :adr)
+    (:md/bytes 792)
+    (:md/sha256 "257469eee1527beaa6375275496347a2024bb2dfda7d13b93c25c646e11ea307"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0002-parameter-disposition.md")
+    (:md/role :adr)
+    (:md/bytes 4719)
+    (:md/sha256 "60e00c27318aa1910486be0a13730c27d5e4f0930f2a61c03a30f50b6064394e"))
+
+)

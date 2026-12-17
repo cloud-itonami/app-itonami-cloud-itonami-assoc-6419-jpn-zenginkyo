@@ -8,23 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace updateMemberBankStatus {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    admissionDate: {
-      displayName: 'AdmissionDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    bankName: {
-      displayName: 'BankName';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    bankType: {
-      displayName: 'BankType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,20 +59,32 @@ export namespace updateMemberBankStatus {
       nullable: false;
       type: 'string';
     };
-    isicCode: {
-      displayName: 'IsicCode';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    memberBankId: {
-      displayName: 'MemberBankId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    membershipStatus: {
-      displayName: 'MembershipStatus';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,14 +104,16 @@ export namespace updateMemberBankStatus {
   };
 
   /**
-   * Change the membership status of a member bank (active, suspended, or withdrawn) and log the transition.
+   * Deterministically register a ASSOC-6419-JPN-ZENGINKYO concept node from the official codebook.
    */
   export interface Params {
-    readonly admissionDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly bankName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly bankType: ActionParam.PrimitiveType<'string'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +123,15 @@ export namespace updateMemberBankStatus {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isicCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly memberBankId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly membershipStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace updateMemberBankStatus {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Change the membership status of a member bank (active, suspended, or withdrawn) and log the transition.
+     * Deterministically register a ASSOC-6419-JPN-ZENGINKYO concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: updateMemberBankStatus.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<updateMemberBankStatus.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Change the membership status of a member bank (active, suspended, or withdrawn) and log the transition.
+ * Deterministically register a ASSOC-6419-JPN-ZENGINKYO concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} admissionDate
- * @param {ActionParam.PrimitiveType<"string">} bankName
- * @param {ActionParam.PrimitiveType<"string">} bankType
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [isicCode]
- * @param {ActionParam.PrimitiveType<"string">} memberBankId
- * @param {ActionParam.PrimitiveType<"string">} [membershipStatus]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface updateMemberBankStatus extends ActionDefinition<updateMemberBankStatus.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'updateMemberBankStatus';
-    description: 'Change the membership status of a member bank (active, suspended, or withdrawn) and log the transition.';
-    displayName: 'Update Member Bank Status';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ASSOC-6419-JPN-ZENGINKYO concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      MemberBank: {
+      Assoc6419JpnZenginkyoConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: updateMemberBankStatus.ParamsDefinition;
-    rid: 'ri.action.update-member-bank-status';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'update-member-bank-status';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: updateMemberBankStatus.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'updateMemberBankStatus';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'update-member-bank-status';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const updateMemberBankStatus: updateMemberBankStatus = {
-  apiName: 'updateMemberBankStatus',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'update-member-bank-status',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
